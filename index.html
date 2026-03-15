@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Customizable Select</title>
+		<style>
+			body {
+				font-family: system-ui, sans-serif;
+
+				--c-selected: #0d8026;
+			}
+
+			label {
+				display: block;
+				font-size: 0.9em;
+			}
+
+			select,
+			::picker(select) {
+				appearance: base-select;
+			}
+
+			::picker(select) {
+				border: none;
+				margin-top: 0.5em;
+				background-color: #f5f5f5;
+				border-radius: 1.75em;
+				padding: 0.5em;
+			}
+
+			select {
+				background-color: #e6e6e6;
+				border: 2px solid transparent;
+				padding: 1rem;
+				min-width: 15em;
+				border-radius: 100vmax;
+
+				&:is(:hover, :focus) {
+					border-color: #acacac;
+				}
+
+				&::picker-icon {
+					transition: 0.1s ease;
+					color: rgb(127, 63, 153);
+				}
+
+				&:open::picker-icon {
+					rotate: 90deg;
+					filter: contrast(0.2);
+				}
+
+				selectedcontent {
+					.icon {
+						display: none;
+					}
+
+					em {
+						display: none;
+					}
+				}
+
+				option {
+					display: flex;
+					gap: 1ch;
+					align-items: center;
+					border-radius: 100vmax;
+					padding: 0.5em;
+
+					.icon {
+						background-color: rgb(223, 223, 223);
+						border-radius: 100vmax;
+						width: 2rem;
+						height: 2rem;
+						display: grid;
+						place-items: center;
+
+						text-shadow: -0.1em -0.1em #fff, 0 -0.1em #fff, 0.1em -0.1em #fff,
+							0.1em 0 #fff, 0.1em 0.1em #fff, 0 0.1em #fff, -0.1em 0.1em #fff,
+							-0.1em 0 #fff;
+					}
+
+					&:where(:hover, :focus) {
+						.icon {
+							background-color: #bdbdbd;
+						}
+					}
+
+					&:not([value='']):checked {
+						background-color: color-mix(
+							in srgb,
+							var(--c-selected) 20%,
+							transparent
+						);
+
+						&:where(:checked, :hover, :focus) {
+							.icon {
+								background-color: color-mix(
+									in srgb,
+									var(--c-selected) 40%,
+									transparent
+								);
+							}
+						}
+					}
+
+					&:not([value=''])::checkmark {
+						order: 1;
+						content: '✔️';
+						color: transparent;
+						text-shadow: 0 0 0 var(--c-selected);
+						margin-inline-start: auto;
+					}
+
+					&[value=''] {
+						text-indent: 0.5em;
+						font-size: 0.9em;
+						opacity: 0.8;
+
+						&::checkmark {
+							display: none;
+						}
+					}
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<label for="demo">Contactable via</label>
+		<select id="demo">
+			<button>
+				<selectedcontent></selectedcontent>
+			</button>
+
+			<option value="">
+				<em>don't contact me</em>
+			</option>
+
+			<option value="phone">
+				<span class="icon" aria-hidden="true">📞</span>
+				<span class="text">Phone</span>
+			</option>
+			<option value="fax">
+				<span class="icon" aria-hidden="true">📠</span>
+				<span class="text">Fax</span>
+			</option>
+			<option value="email">
+				<span class="icon" aria-hidden="true">📧</span>
+				<span class="text">E-Mail</span>
+			</option>
+			<option value="bird">
+				<span class="icon" aria-hidden="true">🕊️</span>
+				<span class="text">Bird</span>
+			</option>
+		</select>
+	</body>
+</html>
